@@ -24,6 +24,12 @@ public static unsafe class GetPriceNativeHook
         _hook.Attach();
     }
 
+
+    public static void Unhook()
+    {
+        _hook?.Detach();
+    }
+
     private static int Detour(IntPtr framePtr, IntPtr shopItemPtr, int tagsRaw, long bargainChanceRaw, IntPtr methodInfo)
     {
         int defaultCost = _hook!.Trampoline(framePtr, shopItemPtr, tagsRaw, bargainChanceRaw, methodInfo);

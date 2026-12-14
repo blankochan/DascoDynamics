@@ -10,17 +10,31 @@ namespace DascoDynamics;
 public class DascoMain : MelonMod
 {
 
+    public override void OnLateInitializeMelon()
+    {
+        Patches.GetPriceNativeHook.Init();
+    }
+
     public override void OnSceneWasLoaded(int buildIndex, string sceneName)
     {
         if (sceneName is "MenuScene")
-            Init();
+            LoadStats();
     }
-    public void Init()
+
+    public void OnGizmoLoaded()
+    {
+        LoadStats();
+    }
+
+    public void LoadStats()
     {
         Configurables.HandleWeaponStats();
-        Patches.GetPriceNativeHook.Init();
         ApplyEasyConfigurables();
+    }
 
+    public override void OnDeinitializeMelon()
+    {
+        Patches.GetPriceNativeHook.Unhook();
     }
 
     public void ApplyEasyConfigurables()
