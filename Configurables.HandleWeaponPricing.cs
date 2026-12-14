@@ -18,7 +18,7 @@ public static partial class Configurables
 
     public static unsafe int HandleWeaponPricing(Frame f, int initalPrice, RNGSession* rngSession, ShopItem shopItem, ShopTags tags, FP barginChanceFP)
     {
-
+        return initalPrice;
         RaceGameState gameState = f.GetSingleton<RaceGameState>();
         int circuitSeed = f.RuntimeConfig.circuit.uID.A;
 
