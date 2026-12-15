@@ -35,8 +35,6 @@ public static class FrameContext__patches
                     HoverBike* bike = f.GetPointer<HoverBike>(entityRef);
                     if (bike->honking)
                     {
-                        MelonLogger.Msg("Honkin my shitt");
-                        MelonLogger.Msg(frame.RuntimeConfig.Seed);
                     }
                 }
             }

@@ -5,6 +5,21 @@ namespace DascoDynamics;
 public static partial class Configurables
 {
 
+    public static class Misc
+    {
+        public static bool EnableCustomWeaponPricing = true;
+        public static bool EnableStatRebalances = true;
+        public static bool EnableBouncyEMP = true;
+
+    }
+
+    public static class AntiYeet
+    {
+        public static readonly FP AngularVelThreshold = FP.FromFloat_UNSAFE(256f);
+        public static readonly FP VelThreshold = FP.FromFloat_UNSAFE(16f);
+
+    }
+
     /// IF YOU CHANGE A VALUE I WOULD RECOMMEND WRITING A COMMENT TO WHAT IT WAS ORIGINALLY SO YOU CAN RESTORE DEFAULT IF YOU DONT LIKE CHANGE
     public static class Chain
     {
@@ -27,6 +42,7 @@ public static partial class Configurables
     {
         public static readonly FP Range = FP.FromFloat_UNSAFE(15f);
         public static readonly FP PoleLength = FP.FromFloat_UNSAFE(1.1f);
+
     }
 
     public static class Crowbar
@@ -35,6 +51,11 @@ public static partial class Configurables
         public const int MandatoryStickTime = 4;
 
         public const StickyWeaponTags Tags = StickyWeaponTags.stickingToEntity | StickyWeaponTags.mayBeHoldingOnToCosmetic;
+    }
+
+    public static class Shotgun
+    {
+        public static readonly FP MaxDot = FP._0_75;
     }
 
     public static class Caltrops

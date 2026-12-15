@@ -1,5 +1,6 @@
 ﻿using MelonLoader;
 using Il2CppQuantum_Weapons;
+using Il2CppQuantum_Core;
 using AirframeAPI.Registration;
 
 [assembly: AirframeModTags(typeof(DascoDynamics.DascoMain), BuildInfo.Tags, VersionPreference.ExactHash)]
@@ -12,7 +13,8 @@ public class DascoMain : MelonMod
 
     public override void OnLateInitializeMelon()
     {
-        Patches.GetPriceNativeHook.Init();
+        if (Configurables.Misc.EnableCustomWeaponPricing)
+            Patches.GetPriceNativeHook.Init();
     }
 
     public override void OnSceneWasLoaded(int buildIndex, string sceneName)
@@ -28,7 +30,8 @@ public class DascoMain : MelonMod
 
     public void LoadStats()
     {
-        Configurables.HandleWeaponStats();
+        if (Configurables.Misc.EnableStatRebalances)
+            Configurables.HandleWeaponStats();
         ApplyEasyConfigurables();
     }
 
@@ -39,9 +42,18 @@ public class DascoMain : MelonMod
 
     public void ApplyEasyConfigurables()
     {
+
+        ShotgunSystem.maxDot = Configurables.Shotgun.MaxDot;
+
         CaltropSystem_PrePhysics.caltropRadius = Configurables.Caltrops.caltropRadius;
         CaltropSystem_PrePhysics.maxHuntDist = Configurables.Caltrops.maxHuntDistance;
         CaltropSystem_PostPhysics.attachDamage = Configurables.Caltrops.AttachDamage;
+
+        AntiYeetWorkaroundSystemPostPhysics.angVel_threshold = Configurables.AntiYeet.AngularVelThreshold;
+        AntiYeetWorkaroundSystemPostPhysics.vel_threshold = Configurables.AntiYeet.VelThreshold;
+
+        TrafficSignSystem_PrePhysics.range = Configurables.TrafficSign.Range;
+        TrafficSignSystem_PrePhysics.PoleLength = Configurables.TrafficSign.PoleLength;
 
         ChainSystem.length = Configurables.Chain.Length;
         ChainSystem.range = Configurables.Chain.Range;
